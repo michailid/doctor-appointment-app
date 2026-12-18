@@ -2,11 +2,12 @@ import { Routes } from '@angular/router';
 import { Login } from './pages/login/login';
 import { Dashboard } from './pages/dashboard/dashboard';
 import { NewAppointment } from './pages/new-appointment/new-appointment';
+import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'login',
+    redirectTo: 'dashboard',
     pathMatch: 'full',
   },
   {
@@ -14,11 +15,13 @@ export const routes: Routes = [
     component: Login,
   },
   {
-    path: 'new-appointment',
-    component: NewAppointment,
-  },
-  {
     path: 'dashboard',
     component: Dashboard,
+    canActivate: [authGuard],
+  },
+  {
+    path: 'new-appointment',
+    component: NewAppointment,
+    canActivate: [authGuard],
   },
 ];

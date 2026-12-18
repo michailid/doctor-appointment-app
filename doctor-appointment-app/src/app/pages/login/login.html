@@ -29,16 +29,21 @@
       <form action="" class="d-flex flex-column justify-content-center">
         <div class="mb-3">
           <label class="form-label small">Email address</label>
-          <input type="email" name="" class="form-control" placeholder="name@clinic.com" />
+          <input type="email" name="" class="form-control" placeholder="name@clinic.com" #email />
         </div>
         <div class="mb-3">
           <label class="form-label small">Password</label>
           <span class="form-label small float-end"
             ><a href="#" class="text-decoration-none">Forgot password?</a></span
           >
-          <input type="text" class="form-control" placeholder="Enter your password" />
+          <input type="text" class="form-control" placeholder="Enter your password" #password />
         </div>
-        <button class="btn btn-primary">Sign in to workspace</button>
+        <button
+          class="btn btn-primary"
+          (click)="onLogin({ email: email.value, password: password.value })"
+        >
+          Sign in to workspace
+        </button>
       </form>
     </div>
   </div>

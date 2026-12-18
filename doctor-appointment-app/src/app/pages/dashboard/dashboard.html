@@ -1,1 +1,10 @@
-<p>dashboard works!</p>
+<nav class="navbar bg-primary">
+  <ul class="navbar-nav w-100 d-flex flex-row justify-content-between px-4">
+    <button class="btn nav-item text-white border">Dashboard</button>
+    <span class="navbar-text text-white border rounded-3 px-3 py-2">{{ loggedInUser?.email }}</span>
+  </ul>
+</nav>
+<div class="d-flex flex-row mt-4 justify-content-center">
+  <h1>List of appointments</h1>
+  <button class="btn btn-primary ms-5">+ New Appointment</button>
+</div>
