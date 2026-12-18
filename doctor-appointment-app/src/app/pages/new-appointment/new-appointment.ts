@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { USERS } from '../../constants/constants';
+import { User } from '../../model/user.model';
 
 @Component({
   imports: [],
@@ -6,4 +8,6 @@ import { Component } from '@angular/core';
   styleUrl: './new-appointment.css',
   templateUrl: './new-appointment.html',
 })
-export class NewAppointment {}
+export class NewAppointment {
+  users: User[] = USERS;
+}

@@ -1,9 +1,21 @@
 <div class="d-flex flex-column p-5">
   <h1 class="text-center mt-5">Submit New Appointment</h1>
   <label class="form-label mt-3">Email:</label>
-  <input class="form-control" type="text" />
+  <select class="form-select">
+    @for (user of users; track $index) {
+      @if (user.role === 'patient') {
+        <option>{{ user.email }}</option>
+      }
+    }
+  </select>
   <label class="form-label mt-3">Doctor email:</label>
-  <input class="form-control" type="text" />
+  <select class="form-select">
+    @for (user of users; track $index) {
+      @if (user.role === 'doctor') {
+        <option>{{ user.email }}</option>
+      }
+    }
+  </select>
   <label class="form-label mt-3">Date:</label>
   <input class="form-control" type="date" />
   <label class="form-label mt-3">Time:</label>

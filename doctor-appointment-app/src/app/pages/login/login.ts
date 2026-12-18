@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { User } from '../../model/user.model';
-import { LOGGED_USER_KEY } from '../../constants/constants';
+import { LOGGED_USER_KEY, USERS } from '../../constants/constants';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
@@ -10,12 +10,7 @@ import { ActivatedRoute, Router } from '@angular/router';
   templateUrl: './login.html',
 })
 export class Login {
-  users: User[] = [
-    { email: 'admin1@gmail.com', password: 'a112345', role: 'admin' },
-    { email: 'patient1@gmail.com', password: 'p112345', role: 'patient' },
-    { email: 'doctor1@gmail.com', password: 'd112345', role: 'doctor' },
-    { email: 'doctor2@gmail.com', password: 'd212345', role: 'doctor' },
-  ];
+  users: User[] = USERS;
   isLoggedIn = signal<boolean>(false);
   loggedInUser: User | undefined;
   returnUrl: string = '/';
