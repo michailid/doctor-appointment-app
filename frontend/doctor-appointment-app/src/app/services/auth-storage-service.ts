@@ -16,4 +16,10 @@ export class AuthStorageService {
   isLoggedIn(): boolean {
     return this.getLoggedUser() !== null;
   }
+
+  alert(msg: string) {
+    if (this.isBrowser) {
+      alert(msg);
+    }
+  }
 }

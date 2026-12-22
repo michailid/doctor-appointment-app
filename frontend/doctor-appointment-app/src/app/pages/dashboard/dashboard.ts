@@ -1,15 +1,34 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { User } from '../../model/user.model';
 import { AuthStorageService } from '../../services/auth-storage-service';
+import { Appointment } from '../../model/appointment.model';
+import { HttpClient } from '@angular/common/http';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-dashboard',
   styleUrl: './dashboard.css',
   templateUrl: './dashboard.html',
 })
-export class Dashboard {
+export class Dashboard implements OnInit {
   loggedInUser: User | null = inject(AuthStorageService).getLoggedUser();
+  appointments = signal<Appointment[]>([]);
+  http = inject(HttpClient);
+  authStorageService = inject(AuthStorageService);
 
-  constructor() {}
+  ngOnInit(): void {
+    this.getAllAppointments();
+  }
+
+  private getAllAppointments() {
+    this.http.get<Appointment[]>('http://localhost:8080/appointments').subscribe({
+      next: (res) => {
+        this.appointments.set(res);
+      },
+      error: (error: Error) => {
+        this.authStorageService.alert('Error: ' + error.message);
+      },
+    });
+  }
 }

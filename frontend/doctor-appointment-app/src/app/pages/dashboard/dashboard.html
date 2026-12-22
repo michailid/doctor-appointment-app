@@ -6,5 +6,19 @@
 </nav>
 <div class="d-flex flex-row mt-4 justify-content-center">
   <h1>List of appointments</h1>
-  <button class="btn btn-primary ms-5">+ New Appointment</button>
+  <button class="btn btn-primary ms-5" routerLink="/new-appointment">+ New Appointment</button>
+</div>
+<div class="grid grid-cols-4">
+  @for (appointment of appointments(); track $index) {
+    <div class="border rounded-3 p-4 m-4 w-25">
+      <label class="fw-bold">Patient email: </label>
+      <p>{{ appointment.patientEmail }}</p>
+      <label class="fw-bold">Doctor email: </label>
+      <p>{{ appointment.doctorEmail }}</p>
+      <label class="fw-bold">Date: </label>
+      <p>{{ appointment.date }}</p>
+      <label class="fw-bold">Time: </label>
+      <p>{{ appointment.time }}</p>
+    </div>
+  }
 </div>

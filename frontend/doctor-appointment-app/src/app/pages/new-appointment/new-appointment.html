@@ -1,7 +1,7 @@
 <div class="d-flex flex-column p-5">
   <h1 class="text-center mt-5">Submit New Appointment</h1>
   <label class="form-label mt-3">Email:</label>
-  <select class="form-select">
+  <select class="form-select" [(ngModel)]="patientEmail">
     @for (user of users; track $index) {
       @if (user.role === 'patient') {
         <option>{{ user.email }}</option>
@@ -9,7 +9,7 @@
     }
   </select>
   <label class="form-label mt-3">Doctor email:</label>
-  <select class="form-select">
+  <select class="form-select" [(ngModel)]="doctorEmail">
     @for (user of users; track $index) {
       @if (user.role === 'doctor') {
         <option>{{ user.email }}</option>
@@ -17,8 +17,8 @@
     }
   </select>
   <label class="form-label mt-3">Date:</label>
-  <input class="form-control" type="date" />
+  <input class="form-control" type="date" [(ngModel)]="date" />
   <label class="form-label mt-3">Time:</label>
-  <input class="form-control" type="time" />
-  <button class="btn btn-primary fs-5 mt-5">Submit</button>
+  <input class="form-control" type="time" [(ngModel)]="time" />
+  <button class="btn btn-primary fs-5 mt-5" (click)="onSubmit()">Submit</button>
 </div>
