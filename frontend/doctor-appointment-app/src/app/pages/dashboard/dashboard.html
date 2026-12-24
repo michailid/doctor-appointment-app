@@ -8,17 +8,21 @@
   <h1>List of appointments</h1>
   <button class="btn btn-primary ms-5" routerLink="/new-appointment">+ New Appointment</button>
 </div>
-<div class="grid grid-cols-4">
-  @for (appointment of appointments(); track $index) {
-    <div class="border rounded-3 p-4 m-4 w-25">
-      <label class="fw-bold">Patient email: </label>
-      <p>{{ appointment.patientEmail }}</p>
-      <label class="fw-bold">Doctor email: </label>
-      <p>{{ appointment.doctorEmail }}</p>
-      <label class="fw-bold">Date: </label>
-      <p>{{ appointment.date }}</p>
-      <label class="fw-bold">Time: </label>
-      <p>{{ appointment.time }}</p>
-    </div>
-  }
+<div class="container-fluid mt-5">
+  <div class="row row-cols-lg-4 g-4">
+    @for (appointment of appointments(); track $index) {
+      <div class="col">
+        <div class="border rounded-3 p-4 m-4 g-col-4">
+          <label class="fw-bold">Patient email: </label>
+          <p>{{ appointment.patientEmail }}</p>
+          <label class="fw-bold">Doctor email: </label>
+          <p>{{ appointment.doctorEmail }}</p>
+          <label class="fw-bold">Date: </label>
+          <p>{{ appointment.date }}</p>
+          <label class="fw-bold">Time: </label>
+          <p>{{ appointment.time }}</p>
+        </div>
+      </div>
+    }
+  </div>
 </div>

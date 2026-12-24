@@ -24,7 +24,16 @@ export class Dashboard implements OnInit {
   private getAllAppointments() {
     this.http.get<Appointment[]>('http://localhost:8080/appointments').subscribe({
       next: (res) => {
-        this.appointments.set(res);
+        // show only those appointments that are for the doctor/patient
+        // that is currently logged in
+        const loggedUser = this.authStorageService.getLoggedUser();
+        if (loggedUser?.role === 'patient') {
+          const appointments = res.filter((app) => app.patientEmail === loggedUser.email);
+          this.appointments.set(appointments);
+        } else if (loggedUser?.role === 'doctor') {
+          const appointments = res.filter((app) => app.doctorEmail === loggedUser.email);
+          this.appointments.set(appointments);
+        }
       },
       error: (error: Error) => {
         this.authStorageService.alert('Error: ' + error.message);
